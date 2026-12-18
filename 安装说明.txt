@@ -1,0 +1,38 @@
+dsh-screenshot-suite v1.0.0 安装说明
+===================================
+
+这是一个 DeepSeek Harness（DSH）Windows 桌面端的整屏截图与读图插件：框选整个电脑屏幕（含其他软件窗口或任意区域）并把截图放进当前输入框，同时提供 read_any_image 读取多种图片格式。
+
+从 GitHub Release 安装
+----------------------
+1. 从 GitHub Releases 下载 dsh-screenshot-suite-v1.0.0.zip，并核对同目录的 SHA256SUMS.txt。
+2. 把压缩包解压到一个固定文件夹，得到完整的 dsh-screenshot-suite 目录。目录中应能看到 package.json、lib、runtime、cordis.patch.yml；安装后不要删除或移动它。
+3. 打开 DeepSeek Harness → 左侧「插件」→「添加插件」（Add plugin）。
+4. 选择解压出来的 dsh-screenshot-suite 整个文件夹（不是里面的某个文件）。
+5. 启用插件；如果没有立刻出现，重启 DSH。启动后输入框右侧应只看到一个相机图标。
+
+截图用法
+--------
+- 输入框左下方「+」：第一项是「截取屏幕」，默认已选中，直接按 Enter 开始。
+- 也可以点输入框右侧相机图标并选「截取屏幕」，或按 Ctrl+Alt+S。
+- 屏幕冻结后：鼠标悬停在窗口上可自动框选，也可以拖拽自选区域。
+- 松手后可拖动 8 个手柄缩放、拖动选区平移；按 Enter 或点「✓ 确认」把截图放进当前输入框。
+- 选区下方确认条也提供「⧉ 复制」（写入剪贴板后退出）和「✕ 取消」；Esc 或鼠标右键也可取消。
+- 确认后的图片不会自动发送，仍可先写文字。
+
+读图用法
+--------
+- 让助手调用 read_any_image，例如：「用 read_any_image 看一下 C:\photos\sample.heic」。
+- 支持 PNG、JPEG、WebP、GIF、BMP、TIFF、AVIF、SVG、ICO、CUR、HEIC 等常见格式（取决于 DSH 内置 sharp 与 Windows 图像组件）。
+- 大图最长边会等比缩小到 2560 像素以内，GIF 取第一帧，单文件上限 80 MB。
+
+环境与限制
+----------
+- 仅支持 Windows；要求 DSH >= 0.2.2-rc.1。
+- 截图需要带 tkinter 的 Python 3；DSH 自带运行时通常可直接使用，也可用 DSH_SCREENSHOT_PYTHON 指定解释器。Pillow 为可选抗锯齿增强。
+- 本整合版基于 dsh-quick-screenshot 0.3.11 的整屏截图能力与 dsh-desktop-snap 的读图能力；不包含「只截 DSH 窗口」入口与 Ctrl+Alt+Shift+S 快捷键。
+- 本包是本地安装包，没有发布到插件市场；请按上面的 GitHub Release 或本地安装步骤操作。
+
+项目主页
+--------
+https://github.com/Lan0316/dsh-screenshot-suite

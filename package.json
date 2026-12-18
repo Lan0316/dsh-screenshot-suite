@@ -1,0 +1,81 @@
+{
+  "name": "dsh-screenshot-suite",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness 桌面端截图与读图插件：按 Ctrl+Alt+S 框选整个电脑屏幕并直接放进当前输入框，另提供 read_any_image 工具读取多种图片格式。",
+  "author": "wwmww <2297391382@qq.com>",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.png",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lan0316/dsh-screenshot-suite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lan0316/dsh-screenshot-suite/issues"
+  },
+  "homepage": "https://github.com/Lan0316/dsh-screenshot-suite#readme",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "files": [
+    "lib",
+    "docs",
+    "locale",
+    "runtime",
+    "src",
+    "scripts",
+    "tests",
+    "cordis.patch.yml",
+    "icon.png",
+    "README.md",
+    "CHANGELOG.md",
+    "安装说明.txt",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test",
+    "check": "node scripts/build.mjs && node scripts/verify.mjs && node --test"
+  },
+  "engines": {
+    "node": "^22.19 || >=24",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "os": [
+    "win32"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "screenshot",
+    "capture",
+    "image-reader",
+    "截图",
+    "截图提问"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dshScreenshotSuite": {
+    "screenshotFrom": "dsh-quick-screenshot 0.3.11",
+    "readAnyImageFrom": "dsh-desktop-snap"
+  }
+}

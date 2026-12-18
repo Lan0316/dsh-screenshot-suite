@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Quick Screenshot",
+    "description": "Windows screenshot and image-reading plugin for DeepSeek Harness: press Ctrl+Alt+S (or use the composer's + menu or camera button) to freeze the whole screen and select any region, then add it to the current conversation composer. Also provides the read_any_image tool for many image formats.",
+    "detail": "docs/INTRO.md"
+  }
+}

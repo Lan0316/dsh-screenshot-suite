@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "快捷截图",
+    "description": "Windows 桌面端整屏截图与读图插件：按 Ctrl+Alt+S（或从输入框「+」菜单、相机按钮进入）冻结屏幕并框选任意区域，截图直接放入当前会话输入框；另提供 read_any_image 工具读取多种图片格式。",
+    "detail": "docs/INTRO.md"
+  }
+}

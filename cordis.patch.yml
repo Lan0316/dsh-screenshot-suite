@@ -1,0 +1,5 @@
+# dsh-screenshot-suite bundle patch: one insert over the profile root.
+# 宿主半提供截图 HTTP 接口并注册 read_any_image；浏览器半挂相机按钮与「+」菜单入口。
+- insert:
+    - id: dsh-screenshot-suite
+      name: 'dsh-screenshot-suite'
